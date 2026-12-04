@@ -1,4 +1,4 @@
-﻿@echo off
+@echo off
 setlocal
 set "PS1=%~dp0forgegif.ps1"
 
