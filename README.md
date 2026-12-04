@@ -35,6 +35,7 @@ ffprobe -version
 
 ## 使用方法
 
+- 下载 `forgegif-<version>.zip` 并解压。
 - 双击 `forgegif.bat`，在弹出的窗口中选择视频，然后按提示设置帧率、宽度、颜色数和输出路径。
 - 将一个或多个视频文件拖到 `forgegif.bat` 上，可依次转换这些视频。
 - 也可以直接运行 `forgegif.ps1`；省略输入文件时会弹出选择窗口。
