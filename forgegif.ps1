@@ -166,7 +166,7 @@ if ($OutFile -eq $InputFile) { $OutFile = Join-Path $dir ($base + '_new.gif') }
 $outDir = Split-Path -Parent $OutFile
 if ($outDir -and -not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
 if (Test-Path -LiteralPath $OutFile) {
-    $ow = Read-Host '输出文件已存在，覆盖? (y = 覆盖 / 其他 = 自动改名)'
+    $ow = Read-Host '输出文件已存在，覆盖? (y = 覆盖 / n = 自动改名)'
     if ($ow -notmatch '^(y|yes)$') {
         $i = 1
         do { $try = Join-Path $outDir ('{0}_{1}.gif' -f $base, $i); $i++ } while (Test-Path -LiteralPath $try)
