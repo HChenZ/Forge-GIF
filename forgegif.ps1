@@ -50,6 +50,31 @@ function Find-Tool {
     return $null
 }
 
+function Enable-HighDpiSupport {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+
+public static class ForgeGifDpi {
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool SetProcessDpiAwarenessContext(IntPtr dpiContext);
+
+    [DllImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool SetProcessDPIAware();
+}
+'@ -ErrorAction Stop
+
+    try {
+        if (-not [ForgeGifDpi]::SetProcessDpiAwarenessContext([IntPtr](-4))) {
+            [ForgeGifDpi]::SetProcessDPIAware() | Out-Null
+        }
+    } catch [EntryPointNotFoundException] {
+        [ForgeGifDpi]::SetProcessDPIAware() | Out-Null
+    }
+}
+
 function Format-Size {
     param([long]$Bytes)
     if ($Bytes -ge 1GB) { '{0:N2} GB' -f ($Bytes / 1GB) }
@@ -72,6 +97,7 @@ function Read-Int {
 function Select-VideoFile {
     if (-not $Cli) {
         try {
+            Enable-HighDpiSupport
             Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
             $dlg = New-Object System.Windows.Forms.OpenFileDialog
             $dlg.Title  = '选择要转换为 GIF 的视频文件'
