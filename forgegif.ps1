@@ -200,7 +200,7 @@ if (Test-Path -LiteralPath $OutFile) {
     }
 }
 
-# 4. 拼滤镜链（等价于你原来的命令）
+# 4. 拼滤镜链
 $chain = @("fps=$Fps")
 if ($Width -gt 0) { $chain += "scale=${Width}:-2:flags=lanczos" }   # -2 保证高度为偶数
 $chain += 'split[s0][s1]'
