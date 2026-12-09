@@ -210,7 +210,7 @@ $vf = ($chain -join ',') + ";[s0]palettegen=max_colors=${MaxColors}:stats_mode=$
 $sizeText = if ($Width -gt 0) { "$Width x 自适应" } else { '原始宽度' }
 $ditherText = if ($Dither -eq 'bayer') { "bayer (scale=$BayerScale)" } else { $Dither }
 Write-Host ''
-Write-Host '---------------- 转换参数 ----------------' -ForegroundColor Cyan
+Write-Host '---------------------- 转换参数 ----------------------' -ForegroundColor Cyan
 Write-Host ("帧率   : {0} fps"  -f $Fps)
 Write-Host ("尺寸   : {0}"      -f $sizeText)
 Write-Host ("颜色数 : {0}"      -f $MaxColors)
@@ -218,7 +218,7 @@ Write-Host ("抖动   : {0}"      -f $ditherText)
 if ($Start)    { Write-Host ("起始   : {0}" -f $Start) }
 if ($Duration) { Write-Host ("时长   : {0} s" -f $Duration) }
 Write-Host ("输出   : {0}"      -f $OutFile)
-Write-Host '-----------------------------------------' -ForegroundColor Cyan
+Write-Host '------------------------------------------------------' -ForegroundColor Cyan
 if ((Read-Host '开始转换? (Y/n)') -match '^(n|no)$') { Write-Host '已取消。' -ForegroundColor Yellow; exit 0 }
 
 # 5. 执行
@@ -242,8 +242,8 @@ if ($code -ne 0 -or -not (Test-Path -LiteralPath $OutFile)) {
 $size = (Get-Item -LiteralPath $OutFile).Length
 Write-Host ''
 Write-Host ('完成！用时 {0:N1}s，大小 {1}' -f $sw.Elapsed.TotalSeconds, (Format-Size $size)) -ForegroundColor Green
-Write-Host $OutFile
+Write-Host ('文件位置: {0}' -f $OutFile) -ForegroundColor DarkGray
 if ($size -gt 10MB) {
-    Write-Host '提示：体积偏大，优先降帧率 → 降宽度 → 减颜色数 → 用 -Dither none 或缩短时长。' -ForegroundColor Yellow
+    Write-Host '提示：体积偏大，优先降帧率 -> 降宽度 -> 减颜色数 -> 用 -Dither none 或缩短时长。' -ForegroundColor Yellow
 }
 if ($Open) { Invoke-Item -LiteralPath $OutFile }
